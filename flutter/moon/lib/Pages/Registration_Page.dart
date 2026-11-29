@@ -1,7 +1,6 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:moon/Pages/Login_Page.dart';
 import 'package:moon/Services/AuthServices.dart';
-
 
 class RegistrationPage extends StatefulWidget {
   const RegistrationPage({super.key});
@@ -87,6 +86,7 @@ class _RegistrationPageState extends State<RegistrationPage> {
                     if (value == null || value.isEmpty) {
                       return "Enter password";
                     }
+                    return null;
                   },
                 ),
 

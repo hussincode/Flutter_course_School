@@ -1,25 +1,65 @@
 import 'package:flutter/material.dart';
+import 'package:moon/Pages/CartScreen.dart';
+import 'package:moon/Providers/Product_Provider.dart';
+import 'package:provider/provider.dart';
 
-class Homescreen extends StatefulWidget {
-  const new({super.key});
+class Homescreen extends StatelessWidget {
+  const Homescreen({super.key});
 
-  @override
-  State<Homescreen> createState() => _HomescreenState();
-}
-
-class _HomescreenState extends State<Homescreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        centerTitle: true,
-        title: Text("Shopping"),
-        actions: [
-          Icon(Icons.card_travel)
-        ],
+      body: Padding(
+        padding: const EdgeInsets.all(16),
+        child: Consumer<ProductProvider>(
+          builder: (context, provider, child) {
+            return GridView.builder(
+              itemCount: provider.products.length,
+              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                crossAxisCount: 2,
+                crossAxisSpacing: 10,
+                mainAxisSpacing: 10,
+                childAspectRatio: 0.65,
+              ),
+              itemBuilder: (context, index) {
+                final product = provider.products[index];
+
+                return Card(
+                  child: Column(
+                    children: [
+                      Expanded(
+                        child: Image.network(
+                          product.image,
+                          fit: BoxFit.cover,
+                          width: double.infinity,
+                        ),
+                      ),
+                      Text(product.name),
+                      Text('${product.price}'),
+                      Text(
+                        product.description,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                      ),
+                      ElevatedButton(
+                        onPressed: () {
+                          Navigator.push(
+                            context,
+                            MaterialPageRoute(
+                              builder: (context) => Cartscreen(),
+                            ),
+                          );
+                        },
+                        child: Text("Order now"),
+                      ),
+                    ],
+                  ),
+                );
+              },
+            );
+          },
+        ),
       ),
-      body: Padding(padding: EdgeInsetsGeometry.all(16),
-      child: ,),
     );
   }
 }
