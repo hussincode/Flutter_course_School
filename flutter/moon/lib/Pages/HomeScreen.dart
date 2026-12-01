@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:moon/Pages/CartScreen.dart';
+import 'package:moon/Providers/Cart_Provider.dart';
 import 'package:moon/Providers/Product_Provider.dart';
 import 'package:provider/provider.dart';
 
@@ -9,6 +10,19 @@ class Homescreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        centerTitle: true,
+        title: Text("Shopping"),
+        actions: [
+          IconButton(
+            onPressed: () => Navigator.push(
+              context,
+              MaterialPageRoute(builder: (context) => Cartscreen()),
+            ),
+            icon: Icon(Icons.shopping_cart),
+          ),
+        ],
+      ),
       body: Padding(
         padding: const EdgeInsets.all(16),
         child: Consumer<ProductProvider>(
@@ -42,12 +56,14 @@ class Homescreen extends StatelessWidget {
                         overflow: TextOverflow.ellipsis,
                       ),
                       ElevatedButton(
-                        onPressed: () {
-                          Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => Cartscreen(),
-                            ),
+                        onPressed: () async {
+                          await context.read<CartProvider>().add(
+                            ProductId: product.id,
+                            Quantity: 1,
+                          );
+
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(content: Text("data addeee")),
                           );
                         },
                         child: Text("Order now"),

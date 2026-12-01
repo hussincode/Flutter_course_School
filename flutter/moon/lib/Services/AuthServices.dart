@@ -11,7 +11,7 @@ class AuthServices {
     required String password,
   }) async {
     Response RS = await _dio.post(
-      "https://elsewedyteam.runasp.net/api/Register/AddUser",
+      "https://e-shoppingapi.runasp.net/api/auth/register",
       data: {
         "Name": name,
         "Email": email,
@@ -27,7 +27,7 @@ class AuthServices {
     required String password,
   }) async {
     Response RS = await _dio.post(
-      "https://elsewedyteam.runasp.net/api/Login/CheckUser",
+      "https://e-shoppingapi.runasp.net/api/auth/login",
       data: {"Email": email, "Password": password},
     );
     Authmodel result = Authmodel.fromJson(RS.data);    
@@ -38,3 +38,11 @@ class AuthServices {
     return result;
   }
 }
+
+
+// {
+//    "Email": "TheDarkDuck@gmail.com",
+//     "Password":"1234567890",
+//     "Name" : "Hussin",
+//     "Phone":"1234567890"
+// }

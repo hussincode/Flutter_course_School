@@ -1,4 +1,4 @@
-class CartModel {
+class CartitemsModels {
   final int id;
   final int productId;
   final String productName;
@@ -7,7 +7,7 @@ class CartModel {
   final String description;
   final int quantity;
 
-  CartModel({
+  CartitemsModels({
     required this.id,
     required this.productId,
     required this.productName,
@@ -17,12 +17,12 @@ class CartModel {
     required this.quantity,
   });
 
-  factory CartModel.fromJson(Map<String, dynamic> json) {
-    return CartModel(
+  factory CartitemsModels.fromJson(Map<String, dynamic> json) {
+    return CartitemsModels(
       id: json['id'],
       productId: json['productId'],
       productName: json['productName'],
-      price: (json['price'] as num).toDouble(),
+      price: json['price'] ,
       image: json['image'],
       description: json['description'],
       quantity: json['quantity'],
