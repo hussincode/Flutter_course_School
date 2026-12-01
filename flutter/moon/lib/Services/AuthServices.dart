@@ -37,8 +37,7 @@ class AuthServices {
     }
     return result;
   }
-}
-
+}//habebey
 
 // {
 //    "Email": "TheDarkDuck@gmail.com",
