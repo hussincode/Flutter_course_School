@@ -28,16 +28,16 @@ class AuthServices {
   }) async {
     Response RS = await _dio.post(
       "https://e-shoppingapi.runasp.net/api/auth/login",
-      data: {"Email": email, "Password": password},
+      data: {"email": email, "password": password},
     );
-    Authmodel result = Authmodel.fromJson(RS.data);    
-      SharedPreferences prefs = await SharedPreferences.getInstance();
+    Authmodel result = Authmodel.fromJson(RS.data);
+    SharedPreferences prefs = await SharedPreferences.getInstance();
     if (result.Status) {
       await prefs.setString("Token", RS.data['data']['token']);
     }
     return result;
   }
-}//habebey
+} //habebey
 
 // {
 //    "Email": "TheDarkDuck@gmail.com",
