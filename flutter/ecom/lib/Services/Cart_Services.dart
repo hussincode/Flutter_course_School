@@ -3,7 +3,7 @@ import 'package:ecom/Models/Cart_model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class CartServices {
-  static Dio _dio = Dio();
+  static final Dio _dio = Dio();
   static Future<String> getToken() async {
     SharedPreferences pref = await SharedPreferences.getInstance();
     return pref.getString("Token") ?? " ";
@@ -11,9 +11,12 @@ class CartServices {
 
   static Future<CartModel> Get() async {
     try {
+      String token = await getToken();
       Response response = await _dio.get(
         "https://e-shoppingapi.runasp.net/api/Cart",
+        options: Options(headers: {"Authorization": "Bearer $token"}),
       );
+      print(response.data);
       return CartModel.fromJson(response.data);
     } catch (e) {
       throw Exception(e);
@@ -29,7 +32,7 @@ class CartServices {
       await _dio.get(
         "https://e-shoppingapi.runasp.net/api/Cart",
         data: {'ProductId': productId, 'Quantity': quantity},
-       options: Options(headers: {"Authorization":"Bearer $token"})
+        options: Options(headers: {"Authorization": "Bearer $token"}),
       );
     } catch (e) {
       throw Exception(e);
@@ -40,7 +43,7 @@ class CartServices {
     try {
       String token = await getToken();
 
-    await _dio.put(
+      await _dio.put(
         "https://e-shoppingapi.runasp.net/api/Cart/$Id",
         data: {"quantity": Quantity},
         options: Options(headers: {"Authorization": "Bearer $token"}),
@@ -50,13 +53,13 @@ class CartServices {
     }
   }
 
-   static Future<void> Delete({required int id})async{
+  static Future<void> Delete({required int id}) async {
     try {
       String token = await getToken();
 
       await _dio.delete(
         "https://e-shoppingapi.runasp.net/api/Cart/$id",
-        
+
         options: Options(headers: {"Authorization": "Bearer $token"}),
       );
     } catch (e) {

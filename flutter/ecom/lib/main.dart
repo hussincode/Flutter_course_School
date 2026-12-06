@@ -1,7 +1,8 @@
 import 'package:ecom/Pages/Login_Page.dart';
 import 'package:ecom/Provider/Auth_Provider.dart';
+import 'package:ecom/Provider/Cart_Provider.dart';
 import 'package:ecom/Provider/Product_Provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 void main() {
@@ -16,13 +17,11 @@ class MyApp extends StatelessWidget {
   Widget build(BuildContext context) {
     return MultiProvider(
       providers: [
-        ChangeNotifierProvider(create: (context) => AuthProvider(),),
-        ChangeNotifierProvider(create: (context) => ProductProvider()..Get(),),
+        ChangeNotifierProvider(create: (context) => AuthProvider()),
+        ChangeNotifierProvider(create: (context) => ProductProvider()..Get()),
+        ChangeNotifierProvider(create: (context) => CartProvider()..Get()),
       ],
-      child: MaterialApp(
-       
-        home: LoginPage(),
-      ),
+      child: MaterialApp(home: LoginPage()),
     );
   }
 }

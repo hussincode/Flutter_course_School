@@ -3,7 +3,7 @@ import 'package:ecom/Models/Auth_Model.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class AuthServices {
-  static Dio _dio = Dio();
+  static final Dio _dio = Dio();
   static Future<AuthModel> Login({
     required String email,
     required String password,

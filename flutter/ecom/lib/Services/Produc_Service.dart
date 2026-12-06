@@ -2,7 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:ecom/Models/Product_Model.dart';
 
 class ProducService {
-  static Dio _dio = Dio();
+  static final Dio _dio = Dio();
   static Future<ProductModel> Get() async {
     try {
       Response response = await _dio.get(

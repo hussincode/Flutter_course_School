@@ -1,5 +1,5 @@
 import 'package:ecom/Provider/Cart_Provider.dart';
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 
 class Cartscreen extends StatefulWidget {
@@ -10,8 +10,6 @@ class Cartscreen extends StatefulWidget {
 }
 
 class _CartscreenState extends State<Cartscreen> {
-
-
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -21,16 +19,17 @@ class _CartscreenState extends State<Cartscreen> {
         child: Consumer<CartProvider>(
           builder: (context, provider, child) {
             if (provider.cartModel == null) {
+              provider.Get();
               return Center(child: CircularProgressIndicator());
             }
 
             return ListView.separated(
-              itemCount: provider.cartModel!.Data!.length,
+              itemCount: provider.cartModel!.Data.length,
               separatorBuilder: (context, index) {
                 return SizedBox(height: 12);
               },
               itemBuilder: (context, index) {
-                final product = provider.cartModel!.Data![index];
+                final product = provider.cartModel!.Data[index];
 
                 return Card(
                   child: Padding(
